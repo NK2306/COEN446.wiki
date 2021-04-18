@@ -47,20 +47,45 @@ Welcome to the COEN446 wiki!
 > * Install all required software as listed above 
 > * On your Linux machine, navigate to the folder that contains all 4 files `ManagementAPP.py`, `broker.py`, `SmartDoorLocker.py`, `thermostat.py`
 > * Open 4 terminal consoles, run the following commands, one on each terminal window
-> ```
-> python3 broker.py
-> ```
-> [[https://github.com/NK2306/COEN446/blob/main/images/Broker.PNG]]
-> * The image shown above for `broker` was taken after running other 3 processes, therefore you can see that there are some connection notifications shown in the console
-> ```
-> python3 ManagementAPP.py
-> ```
-> [[https://github.com/NK2306/COEN446/blob/main/images/Management.PNG]]
-> ```
-> python3 SmartDoorLocker.py
-> ```
-> [[https://github.com/NK2306/COEN446/blob/main/images/Smart.PNG]]
-> ```
-> python3 thermostat.py
-> ```
-> [[https://github.com/NK2306/COEN446/blob/main/images/Thermostat.PNG]]
+> ## Broker.py 
+> > ```
+> > python3 broker.py
+> > ```
+> > [[https://github.com/NK2306/COEN446/blob/main/images/Broker.PNG]]
+> > * The image shown above for `broker` was taken after running other 3 processes, therefore you can see that there are some connection notifications shown in the console
+
+***
+
+> ## Management.py 
+> > ```
+> > python3 ManagementAPP.py
+> > ```
+> > [[https://github.com/NK2306/COEN446/blob/main/images/Management2.PNG]]
+> > * The user is prompted to enter their name and preferred temperature
+> > * When the input is invalid ( name has to be alphabetical and temperature has to be a number) the program will prompt the user to re-enter the information
+> > * In the example shown above, the user enter name and preferred temperature for 2 users, Khoi who prefers the temperature to be 10 degrees Celsius and Mariya who prefers the temperature to be 30 degrees Celsius
+
+***
+
+> ## SmartDoorLocker.py 
+> > ```
+> > python3 SmartDoorLocker.py
+> > ```
+> > [[https://github.com/NK2306/COEN446/blob/main/images/Smart.PNG]]
+> > * The user is first prompted to indicate if the person is entering or leaving the house
+> > * Then the user is prompted to enter the name of the person who is entering or leaving the house
+> > * After collecting the 2 information mentioned above, the application will then publish the message to the `Broker` and the `Thermostat` application will then collect and use that information to calculate the preferred temperature for the house
+
+***
+
+> ## thermostat.py 
+> > ```
+> > python3 thermostat.py
+> > ```
+> > [[https://github.com/NK2306/COEN446/blob/main/images/Thermostat5.PNG]]
+> > * When the new user information is received by the `Thermostat`, it will display the name and preferred temperature of said user. We can see that in the image shown above, the application has received information for Khoi and Mariya
+> > * When there is no one in the house in the beginning, the default temperature is set to 25 degrees Celsius
+> > * As shown in the image of `SmartDoorLocker` section, first the user named "Khoi" will enter the house, and he has a preferred temperature of 10 so the house's temperature is set to 10 degrees Celsius
+> > * Then after that, the user named "Mariya" will enter the house, and she has a preferred temperature of 30 so the house's temperature is set to `(10 + 30) / 2 = 20` degrees Celsius since that's the average of both preferred temperature of everyone inside the house at the moment
+> > * Lastly, the user named "Khoi" will leave the house and therefore the temperature of the house is now set to 30 since only user "Mariya" is inside the house
+
