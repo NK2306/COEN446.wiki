@@ -43,4 +43,24 @@ Welcome to the COEN446 wiki!
 > * When you run `broker.py` script, it will attempt to install Mosquitto MQTT broker if it hasn't been installed in your machine yet. If the script fail to install, visit https://mosquitto.org/download/ for more details.
 
 # 5. How to use our program:
-> * 
+> **NOTE:** Make sure that no other program is using port 1883 (reserved for MQTT)
+> * Install all required software as listed above 
+> * On your Linux machine, navigate to the folder that contains all 4 files `ManagementAPP.py`, `broker.py`, `SmartDoorLocker.py`, `thermostat.py`
+> * Open 4 terminal consoles, run the following commands, one on each terminal window
+> ```
+> python3 broker.py
+> ```
+> [[https://github.com/NK2306/COEN446/blob/main/images/Broker.PNG]]
+> * The image shown above for `broker` was taken after running other 3 processes, therefore you can see that there are some connection notifications shown in the console
+> ```
+> python3 ManagementAPP.py
+> ```
+> [[https://github.com/NK2306/COEN446/blob/main/images/Management.PNG]]
+> ```
+> python3 SmartDoorLocker.py
+> ```
+> [[https://github.com/NK2306/COEN446/blob/main/images/Smart.PNG]]
+> ```
+> python3 thermostat.py
+> ```
+> [[https://github.com/NK2306/COEN446/blob/main/images/Thermostat.PNG]]
